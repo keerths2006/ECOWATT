@@ -1,0 +1,929 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>EduPlay Plus - Advanced Gamified Learning</title>  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">  
+    <style>  
+        :root {  
+            --primary: #4e54c8;  
+            --secondary: #8f94fb;  
+            --accent: #ff6b6b;  
+            --light: #f8f9fa;  
+            --dark: #343a40;  
+            --success: #28a745;  
+            --warning: #ffc107;  
+            --math: #ff9a3c;  
+            --science: #43cea2;  
+            --tech: #185a9d;  
+            --engineering: #6a11cb;  
+            --premium: #ffd700;  
+        }  body {  
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+        background: linear-gradient(to right, #fdfbfb, #ebedee);  
+        color: #333;  
+        overflow-x: hidden;  
+    }  
+      
+    .navbar {  
+        background: linear-gradient(to right, var(--primary), var(--secondary));  
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);  
+    }  
+      
+    .hero-section {  
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');  
+        background-size: cover;  
+        background-position: center;  
+        color: white;  
+        padding: 100px 0;  
+        text-align: center;  
+        position: relative;  
+    }  
+      
+    .premium-badge {  
+        position: absolute;  
+        top: 20px;  
+        right: 20px;  
+        background: linear-gradient(to right, var(--premium), #ff9d00);  
+        color: #000;  
+        padding: 8px 15px;  
+        border-radius: 20px;  
+        font-weight: bold;  
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);  
+        animation: pulse 2s infinite;  
+    }  
+      
+    @keyframes pulse {  
+        0% { transform: scale(1); }  
+        50% { transform: scale(1.05); }  
+        100% { transform: scale(1); }  
+    }  
+      
+    .subject-card {  
+        transition: transform 0.3s, box-shadow 0.3s;  
+        border-radius: 15px;  
+        overflow: hidden;  
+        border: none;  
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);  
+        height: 100%;  
+        position: relative;  
+    }  
+      
+    .subject-card:hover {  
+        transform: translateY(-10px);  
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);  
+    }  
+      
+    .math-card {  
+        background: linear-gradient(to right, var(--math), #ff6b6b);  
+        color: white;  
+    }  
+      
+    .science-card {  
+        background: linear-gradient(to right, var(--science), #185a9d);  
+        color: white;  
+    }  
+      
+    .tech-card {  
+        background: linear-gradient(to right, var(--tech), #43cea2);  
+        color: white;  
+    }  
+      
+    .engineering-card {  
+        background: linear-gradient(to right, var(--engineering), var(--primary));  
+        color: white;  
+    }  
+      
+    .progress-bar {  
+        background: linear-gradient(to right, var(--primary), var(--secondary));  
+    }  
+      
+    .game-container {  
+        background-color: white;  
+        border-radius: 15px;  
+        padding: 20px;  
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);  
+        margin-bottom: 30px;  
+    }  
+      
+    .feature-card {  
+        text-align: center;  
+        padding: 30px 20px;  
+        border-radius: 15px;  
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);  
+        transition: transform 0.3s;  
+        height: 100%;  
+        background-color: white;  
+    }  
+      
+ .feature-card:hover {  
+        transform: translateY(-10px);  
+    }  
+      
+    .feature-icon {  
+        font-size: 3rem;  
+        margin-bottom: 20px;  
+        color: var(--primary);  
+    }  
+      
+    .language-selector {  
+        position: fixed;  
+        bottom: 20px;  
+        right: 20px;  
+        z-index: 1000;  
+    }  
+      
+    .btn-language {  
+        background: linear-gradient(to right, var(--primary), var(--secondary));  
+        color: white;  
+        border: none;  
+        border-radius: 50%;  
+        width: 60px;  
+        height: 60px;  
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);  
+    }  
+      
+    .offline-indicator {  
+        position: fixed;  
+        bottom: 90px;  
+        right: 20px;  
+        z-index: 1000;  
+    }  
+      
+    .avatar {  
+        width: 50px;  
+        height: 50px;  
+        border-radius: 50%;  
+        background: linear-gradient(to right, var(--primary), var(--secondary));  
+        display: flex;  
+        align-items: center;  
+        justify-content: center;  
+        color: white;  
+        font-weight: bold;  
+    }  
+      
+    .gamification-badge {  
+        display: inline-block;  
+        background: linear-gradient(to right, var(--warning), var(--accent));  
+        color: white;  
+        padding: 5px 10px;  
+        border-radius: 20px;  
+        font-size: 0.8rem;  
+        margin: 5px;  
+    }  
+      
+    .analytics-chart {  
+        background-color: white;  
+        border-radius: 15px;  
+        padding: 20px;  
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);  
+        margin-bottom: 30px;  
+    }  
+      
+    footer {  
+        background: linear-gradient(to right, var(--primary), var(--secondary));  
+        color: white;  
+        padding: 40px 0;  
+    }  
+      
+    .quiz-container {  
+        background: white;  
+        border-radius: 15px;  
+        padding: 25px;  
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);  
+        margin: 30px 0;  
+    }  
+      
+    .voice-btn {  
+        background: linear-gradient(to right, var(--primary), var(--secondary));  
+        color: white;  
+        border-radius: 50%;  
+        width: 60px;  
+        height: 60px;  
+        display: flex;  
+        align-items: center;  
+        justify-content: center;  
+        margin: 0 auto;  
+        cursor: pointer;  
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);  
+        transition: all 0.3s;  
+    }  
+      
+    .voice-btn.listening {  
+        animation: pulse 1s infinite;  
+        background: linear-gradient(to right, var(--accent), #ff4757);  
+    }  
+      
+    .virtual-teacher {  
+        position: relative;  
+        background: linear-gradient(to right, #f6d365, #fda085);  
+        border-radius: 15px;  
+        padding: 20px;  
+        color: white;  
+        overflow: hidden;  
+        margin: 30px 0;  
+    }  
+      
+ .teacher-avatar {  
+        width: 80px;  
+        height: 80px;  
+        border-radius: 50%;  
+        background: rgba(255, 255, 255, 0.2);  
+        display: flex;  
+        align-items: center;  
+        justify-content: center;  
+        font-size: 2rem;  
+        margin: 0 auto 15px;  
+    }  
+      
+    .pro-overlay {  
+        position: absolute;  
+        top: 0;  
+        left: 0;  
+        right: 0;  
+        bottom: 0;  
+        background: rgba(0, 0, 0, 0.7);  
+        display: flex;  
+        align-items: center;  
+        justify-content: center;  
+        flex-direction: column;  
+        color: white;  
+        border-radius: 15px;  
+        opacity: 0;  
+        transition: opacity 0.3s;  
+    }  
+      
+    .virtual-teacher:hover .pro-overlay {  
+        opacity: 1;  
+    }  
+      
+    .achievement-badge {  
+        width: 80px;  
+        height: 80px;  
+        border-radius: 50%;  
+        background: linear-gradient(to right, var(--warning), var(--accent));  
+        display: flex;  
+        align-items: center;  
+        justify-content: center;  
+        font-size: 1.5rem;  
+        margin: 0 auto 15px;  
+        color: white;  
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);  
+    }  
+      
+    .speech-bubble {  
+        position: relative;  
+        background: white;  
+        border-radius: 20px;  
+        padding: 15px;  
+        margin: 15px 0;  
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);  
+        max-width: 80%;  
+        margin-left: auto;  
+        margin-right: auto;  
+    }  
+      
+    .speech-bubble:after {  
+        content: '';  
+        position: absolute;  
+        bottom: -10px;  
+        left: 50%;  
+        transform: translateX(-50%);  
+        border-width: 10px 10px 0;  
+        border-style: solid;  
+        border-color: white transparent transparent;  
+    }  
+      
+    .reward-container {  
+        text-align: center;  
+        padding: 30px;  
+        background: linear-gradient(to right, #43e97b, #38f9d7);  
+        border-radius: 15px;  
+        color: white;  
+        margin: 30px 0;  
+        display: none;  
+    }  
+      
+    .reward-icon {  
+        font-size: 4rem;  
+        margin-bottom: 20px;  
+        animation: bounce 2s infinite;  
+    }  
+      
+    @keyframes bounce {  
+        0%, 20%, 50%, 80%, 100% {transform: translateY(0);}  
+        40% {transform: translateY(-30px);}  
+        60% {transform: translateY(-15px);}  
+    }  
+      
+    .encouragement-message {  
+        text-align: center;  
+        padding: 20px;  
+        background: linear-gradient(to right, #fa709a, #fee140);  
+        border-radius: 15px;  
+        color: white;  
+        margin: 20px 0;  
+        display: none;  
+    }  
+</style>
+</head>  
+<body>  
+    <!-- Navigation -->  
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">  
+        <div class="container">  
+            <a class="navbar-brand" href="#">  
+                <i class="fas fa-gamepad me-2"></i>  
+                <span>EduPlay Plus</span>  
+            </a>  
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">  
+                <span class="navbar-toggler-icon"></span>  
+            </button>  
+            <div class="collapse navbar-collapse" id="navbarNav">  
+                <ul class="navbar-nav ms-auto">  
+                    <li class="nav-item">  
+                        <a class="nav-link active" href="#">Home</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="#subjects">Subjects</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="#quiz">Quiz</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="#features">Features</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="#premium">Premium</a>  
+                    </li>  
+                </ul>  
+                <div class="ms-3">  
+                    <div class="avatar">ST</div>  
+                </div>  
+            </div>  
+        </div>  
+    </nav>  <!-- Hero Section -->  
+<section class="hero-section">  
+    <div class="premium-badge">PRO Version Available</div>  
+    <div class="container">  
+        <h1 class="display-3 fw-bold mb-4">Advanced Learning for Rural Students</h1>  
+        <p class="lead mb-4">Now with Speech Recognition, Virtual Teachers & Interactive Quizzes</p>  
+        <div class="d-flex justify-content-center flex-wrap gap-3">  
+            <button class="btn btn-light btn-lg px-4">Explore Subjects</button>  
+            <button class="btn btn-outline-light btn-lg px-4">Try Premium</button>  
+        </div>  
+    </div>  
+</section>  
+
+<!-- Progress Section -->  
+<section class="py-5">  
+    <div class="container">  
+        <div class="row align-items-center">  
+            <div class="col-md-6">  
+                <h3>Your Learning Progress</h3>  
+                <div class="mb-3">  
+                    <span class="fw-bold">Level 7 Explorer</span>  
+                    <div class="progress mt-2" style="height: 20px;">  
+                        <div class="progress-bar" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">65%</div>  
+                    </div>  
+                </div>  
+                <div class="d-flex flex-wrap">  
+                    <span class="gamification-badge"><i class="fas fa-medal me-1"></i> Math Master</span>  
+                    <span class="gamification-badge"><i class="fas fa-medal me-1"></i> Science Whiz</span>  
+                    <span class="gamification-badge"><i class="fas fa-medal me-1"></i> 7-Day Streak</span>  
+                    <span class="gamification-badge"><i class="fas fa-medal me-1"></i> Voice Expert</span>  
+                </div>  
+            </div>  
+            <div class="col-md-6 text-center">  
+                <div class="virtual-teacher">  
+                    <div class="teacher-avatar">  
+                        <i class="fas fa-robot"></i>  
+                    </div>  
+                    <h4>Virtual Teacher</h4>  
+                    <p class="mb-0">Get personalized help with our AI-powered teacher</p>  
+                    <div class="pro-overlay">  
+                        <h5>Premium Feature</h5>  
+                        <p>Unlock virtual teacher with Pro version</p>  
+                        <button class="btn btn-light">Upgrade Now</button>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
+
+<!-- Subjects Section -->  
+<section id="subjects" class="py-5 bg-light">  
+    <div class="container">  
+        <h2 class="text-center mb-5">STEM Subjects</h2>  
+        <div class="row g-4">  
+            <div class="col-md-6 col-lg-3">  
+                <div class="subject-card math-card">  
+                    <div class="card-body">  
+                        <div class="d-flex justify-content-between align-items-center mb-3">  
+                            <i class="fas fa-calculator fa-3x"></i>  
+                            <span class="badge bg-light text-dark">12 Topics</span>  
+                        </div>  
+                        <h3>Mathematics</h3>  
+                        <p>Explore algebra, geometry, and statistics through interactive puzzles and games.</p>  
+                        <div class="progress mb-3" style="height: 8px;">  
+                            <div class="progress-bar bg-light" role="progressbar" style="width: 40%;"></div>  
+                        </div>  
+                        <a href="#" class="btn btn-light">Continue Learning</a>  
+                    </div>  
+                </div>  
+            </div>  
+            <div class="col-md-6 col-lg-3">  
+                <div class="subject-card science-card">  
+                    <div class="card-body">  
+                        <div class="d-flex justify-content-between align-items-center mb-3">  
+                            <i class="fas fa-flask fa-3x"></i>  
+                            <span class="badge bg-light text-dark">8 Topics</span>  
+                        </div>  
+                        <h3>Science</h3>  
+                        <p>Discover physics, chemistry, and biology through virtual experiments.</p>  
+                        <div class="progress mb-3" style="height: 8px;">  
+                            <div class="progress-bar bg-light" role="progressbar" style="width: 75%;"></div>  
+                        </div>  
+                        <a href="#" class="btn btn-light">Continue Learning</a>  
+                    </div>  
+                </div>  
+            </div>  
+            <div class="col-md-6 col-lg-3">  
+                <div class="subject-card tech-card">  
+                    <div class="card-body">  
+                        <div class="d-flex justify-content-between align-items-center mb-3">  
+                            <i class="fas fa-laptop-code fa-3x"></i>  
+                            <span class="badge bg-light text-dark">10 Topics</span>  
+                        </div>  
+                        <h3>Technology</h3>  
+                        <p>Learn coding, digital literacy, and technology fundamentals.</p>  
+                        <div class="progress mb-3" style="height: 8px;">  
+                            <div class="progress-bar bg-light" role="progressbar" style="width: 20%;"></div>  
+                        </div>  
+                        <a href="#" class="btn btn-light">Continue Learning</a>  
+                    </div>  
+                </div>  
+            </div>  
+            <div class="col-md-6 col-lg-3">  
+                <div class="subject-card engineering-card">  
+                    <div class="card-body">  
+                        <div class="d-flex justify-content-between align-items-center mb-3">  
+                            <i class="fas fa-cogs fa-3x"></i>  
+                            <span class="badge bg-light text-dark">6 Topics</span>  
+                        </div>  
+                        <h3>Engineering</h3>  
+                        <p>Solve engineering challenges and design solutions through simulations.</p>  
+                        <div class="progress mb-3" style="height: 8px;">  
+                            <div class="progress-bar bg-light" role="progressbar" style="width: 55%;"></div>  
+                        </div>  
+                        <a href="#" class="btn btn-light">Continue Learning</a>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
+<!-- Interactive Quiz Section -->  
+<section id="quiz" class="py-5">  
+    <div class="container">  
+        <h2 class="text-center mb-5">Interactive Quiz with Voice Answering</h2>  
+          
+        <div class="quiz-container">  
+            <div class="text-center mb-4">  
+                <h3>Mathematics Quiz: Algebra Basics</h3>  
+                <p>Answer 5 questions correctly to earn a badge!</p>  
+                <div class="progress mb-3" style="height: 20px;">  
+                    <div class="progress-bar" role="progressbar" style="width: 0%;" id="quizProgress">0%</div>  
+                </div>  
+            </div>  
+              
+            <div id="question1" class="question-block">  
+                <h4>Question 1: What is the value of x in 2x + 5 = 11?</h4>  
+                <div class="row mt-4">  
+                    <div class="col-md-6">  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q1" id="q1a1" value="a">  
+                            <label class="form-check-label" for="q1a1">3</label>  
+                        </div>  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q1" id="q1a2" value="b">  
+                            <label class="form-check-label" for="q1a2">4</label>  
+                        </div>  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q1" id="q1a3" value="c">  
+                            <label class="form-check-label" for="q1a3">5</label>  
+                        </div>  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q1" id="q1a4" value="d">  
+                            <label class="form-check-label" for="q1a4">6</label>  
+                        </div>  
+                    </div>  
+                    <div class="col-md-6 text-center">  
+                        <p>Or answer with your voice:</p>  
+                        <div class="voice-btn" id="voiceBtnQ1">  
+                            <i class="fas fa-microphone"></i>  
+                        </div>  
+                        <div class="speech-bubble mt-3" id="speechResultQ1">  
+                            <p class="mb-0">Your answer will appear here</p>  
+                        </div>  
+                    </div>  
+                </div>  
+                <div class="text-center mt-4">  
+                    <button class="btn btn-primary" onclick="nextQuestion(1)">Submit Answer</button>  
+                </div>  
+            </div>  
+              
+            <div id="question2" class="question-block" style="display: none;">  
+                <h4>Question 2: Simplify: 3(x + 2) - 2x</h4>  
+                <div class="row mt-4">  
+                    <div class="col-md-6">  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q2" id="q2a1" value="a">  
+                            <label class="form-check-label" for="q2a1">x + 6</label>  
+                        </div>  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q2" id="q2a2" value="b">  
+                            <label class="form-check-label" for="q2a2">3x + 4</label>  
+                        </div>  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q2" id="q2a3" value="c">  
+                            <label class="form-check-label" for="q2a3">x + 2</label>  
+                        </div>  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q2" id="q2a4" value="d">  
+                            <label class="form-check-label" for="q2a4">5x - 2</label>  
+                            </div>  
+                    </div>  
+                    <div class="col-md-6 text-center">  
+                        <p>Or answer with your voice:</p>  
+                        <div class="voice-btn" id="voiceBtnQ2">  
+                            <i class="fas fa-microphone"></i>  
+                        </div>  
+                        <div class="speech-bubble mt-3" id="speechResultQ2">  
+                            <p class="mb-0">Your answer will appear here</p>  
+                        </div>  
+                    </div>  
+                </div>  
+                <div class="text-center mt-4">  
+                    <button class="btn btn-primary" onclick="nextQuestion(2)">Submit Answer</button>  
+                </div>  
+            </div>  
+              
+            <div id="question3" class="question-block" style="display: none;">  
+                <h4>Question 3: Solve for y: 2y/3 = 6</h4>  
+                <div class="row mt-4">  
+                    <div class="col-md-6">  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q3" id="q3a1" value="a">  
+                            <label class="form-check-label" for="q3a1">4</label>  
+                        </div>  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q3" id="q3a2" value="b">  
+                            <label class="form-check-label" for="q3a2">6</label>  
+                        </div>  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q3" id="q3a3" value="c">  
+                            <label class="form-check-label" for="q3a3">9</label>  
+                        </div>  
+                        <div class="form-check mb-2">  
+                            <input class="form-check-input" type="radio" name="q3" id="q3a4" value="d">  
+                            <label class="form-check-label" for="q3a4">12</label>  
+                        </div>  
+                    </div>  
+                    <div class="col-md-6 text-center">  
+                        <p>Or answer with your voice:</p>  
+                        <div class="voice-btn" id="voiceBtnQ3">  
+                            <i class="fas fa-microphone"></i>  
+                        </div>  
+                        <div class="speech-bubble mt-3" id="speechResultQ3">  
+                            <p class="mb-0">Your answer will appear here</p>  
+                        </div>  
+                    </div>  
+                </div>  
+                <div class="text-center mt-4">  
+                    <button class="btn btn-primary" onclick="nextQuestion(3)">Submit Answer</button>  
+                </div>  
+            </div>  
+              
+            <div class="reward-container" id="rewardContainer">  
+                <div class="reward-icon">  
+                    <i class="fas fa-trophy"></i>  
+                </div>  
+                <h3>Congratulations!</h3>  
+                <p>You've successfully completed the quiz with a perfect score!</p>  
+                  <div class="achievement-badge">  
+                    <i class="fas fa-medal"></i>  
+                </div>  
+                <p class="mt-3">You've earned the <strong>Algebra Master</strong> badge!</p>  
+                <div class="mt-4">  
+                    <h4>Special Offer!</h4>  
+                    <p>Get a free advanced mathematics course for your achievement!</p>  
+                    <button class="btn btn-light">Claim Your Free Course</button>  
+                </div>  
+            </div>  
+              
+            <div class="encouragement-message" id="encouragementMessage">  
+                <h4>Don't Give Up!</h4>  
+                <p>You didn't get all answers correct, but keep practicing!</p>  
+                <p>Try again and earn your badge!</p>  
+                <button class="btn btn-light mt-2" onclick="resetQuiz()">Try Again</button>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
+
+<!-- Features Section -->  
+<section id="features" class="py-5 bg-light">  
+    <div class="container">  
+        <h2 class="text-center mb-5">Innovative Features</h2>  
+        <div class="row g-4">  
+            <div class="col-md-4">  
+                <div class="feature-card">  
+                    <div class="feature-icon">  
+                        <i class="fas fa-microphone-alt"></i>  
+                    </div>  
+                    <h3>Speech Recognition</h3>  
+                    <p>Answer questions using your voice for a more interactive experience.</p>  
+                </div>  
+            </div>  
+            <div class="col-md-4">  
+                <div class="feature-card">  
+                    <div class="feature-icon">  
+                        <i class="fas fa-robot"></i>  
+                    </div>  
+                    <h3>Virtual Teacher</h3>  
+                    <p>AI-powered teacher provides personalized assistance and explanations.</p>  
+                </div>  
+            </div>  
+            <div class="col-md-4">  
+                <div class="feature-card">  
+                    <div class="feature-icon">  
+                        <i class="fas fa-medal"></i>  
+                    </div>  
+                    <h3>Achievement Badges</h3>  
+                    <p>Earn badges and rewards for completing challenges and quizzes.</p>  
+                </div>  
+            </div>  
+            <div class="col-md-4">  
+                <div class="feature-card">  
+                    <div class="feature-icon">  
+                        <i class="fas fa-download"></i>  
+                    </div>  
+                    <h3>Offline Access</h3>  
+                    <p>Download lessons and games for offline use in areas with limited internet connectivity.</p>  
+                </div>  
+            </div>  
+            <div class="col-md-4">  
+                <div class="feature-card">  
+                    <div class="feature-icon">  
+                        <i class="fas fa-globe"></i>  
+                    </div>  
+                    <h3>Multilingual Support</h3>  
+                    <p>Content available in multiple regional languages to cater to diverse rural communities.</p>  
+                </div>  
+            </div>  
+            <div class="col-md-4">  
+                <div class="feature-card">  
+                    <div class="feature-icon">  
+                        <i class="fas fa-gamepad"></i>  
+                    </div>  
+             <h3>Gamified Learning</h3>  
+                    <p>Points, badges, and levels to keep students engaged and motivated.</p>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
+
+<!-- Premium Section -->  
+<section id="premium" class="py-5">  
+    <div class="container">  
+        <h2 class="text-center mb-5">Upgrade to EduPlay Pro</h2>  
+        <div class="row">  
+            <div class="col-md-6">  
+                <div class="card premium-card border-0 shadow-lg">  
+                    <div class="card-header py-3" style="background: linear-gradient(to right, var(--premium), #ff9d00); color: black;">  
+                        <h4 class="mb-0 text-center">EduPlay Pro</h4>  
+                    </div>  
+                    <div class="card-body">  
+                        <h2 class="card-title pricing-card-title text-center">?299<small class="text-muted fw-light">/month</small></h2>  
+                        <ul class="list-unstyled mt-3 mb-4">  
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Unlimited access to all subjects</li>  
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Personal virtual teacher</li>  
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Advanced speech recognition</li>  
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Download unlimited content</li>  
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Priority support</li>  
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Ad-free experience</li>  
+                        </ul>  
+                        <button type="button" class="btn btn-lg btn-block btn-warning w-100">Get Started</button>  
+                    </div>  
+                </div>  
+            </div>  
+            <div class="col-md-6">  
+                <h3>Why Go Pro?</h3>  
+                <p>EduPlay Pro provides enhanced features designed to accelerate learning and improve outcomes for rural students:</p>  
+                  
+                <div class="d-flex align-items-start mb-3">  
+                    <div class="me-3">  
+                        <i class="fas fa-graduation-cap fa-2x text-warning"></i>  
+                    </div>  
+                    <div>  
+                        <h5>Improved Learning Outcomes</h5>  
+                        <p>Pro users show 25% better results compared to regular users.</p>  
+                    </div>  
+                </div>  
+                  
+                <div class="d-flex align-items-start mb-3">  
+                    <div class="me-3">  
+                        <i class="fas fa-user-tie fa-2x text-warning"></i>  
+                    </div>  
+                    <div>  
+                        <h5>Virtual Teacher</h5>  
+                        <p>Get personalized help from our AI-powered teacher anytime.</p>  
+                      </div>  
+                </div>  
+                  
+                <div class="d-flex align-items-start mb-3">  
+                    <div class="me-3">  
+                        <i class="fas fa-download fa-2x text-warning"></i>  
+                    </div>  
+                    <div>  
+                        <h5>Complete Offline Access</h5>  
+                        <p>Download all content for offline use in areas with limited connectivity.</p>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
+
+<!-- Footer -->  
+<footer>  
+    <div class="container">  
+        <div class="row">  
+            <div class="col-md-4 mb-4 mb-md-0">  
+                <h4>EduPlay Plus</h4>  
+                <p>Advanced gamified learning for rural education</p>  
+                <div class="d-flex gap-3 fs-5">  
+                    <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>  
+                    <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>  
+                    <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>  
+                    <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>  
+                </div>  
+            </div>  
+            <div class="col-md-4 mb-4 mb-md-0">  
+                <h5>Quick Links</h5>  
+                <ul class="list-unstyled">  
+                    <li><a href="#" class="text-white text-decoration-none">Home</a></li>  
+                    <li><a href="#subjects" class="text-white text-decoration-none">Subjects</a></li>  
+                    <li><a href="#quiz" class="text-white text-decoration-none">Quiz</a></li>  
+                    <li><a href="#premium" class="text-white text-decoration-none">Premium</a></li>  
+                </ul>  
+            </div>  
+            <div class="col-md-4">  
+                <h5>Contact Us</h5>  
+                <ul class="list-unstyled">  
+                    <li><i class="fas fa-envelope me-2"></i>keerthana cbse2006@gmail.com</li>  
+                    <li><i class="fas fa-phone me-2"></i>+91 8870851568</li>  
+                    <li><i class="fas fa-map-marker-alt me-2"></i> 123 Education Street, Learning City</li>  
+                </ul>  
+            </div>  
+        </div>  
+        <hr class="my-4 bg-light">  
+        <div class="text-center">  
+            <p class="mb-0">&copy; 2023 EduPlay Plus. All rights reserved.</p>  
+        </div>  
+    </div>  
+</footer>  
+
+<!-- Language Selector -->  
+<div class="language-selector">  
+    <button class="btn btn-language" data-bs-toggle="modal" data-bs-target="#languageModal">  
+        <i class="fas fa-globe"></i>  
+    </button>  
+</div>  
+
+<!-- Offline Indicator -->  
+<div class="offline-indicator">  
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">  
+        <i class="fas fa-wifi-slash me-2"></i> Offline Mode Active  
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>  
+    </div>  
+</div>  
+<!-- Language Modal -->  
+<div class="modal fade" id="languageModal" tabindex="-1">  
+    <div class="modal-dialog">  
+        <div class="modal-content">  
+            <div class="modal-header">  
+                <h5 class="modal-title">Select Language</h5>  
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>  
+            </div>  
+            <div class="modal-body">  
+                <div class="list-group">  
+                    <a href="#" class="list-group-item list-group-item-action active">English</a>  
+                    <a href="#" class="list-group-item list-group-item-action">Hindi</a>  
+                    <a href="#" class="list-group-item list-group-item-action">Tamil</a>  
+                    <a href="#" class="list-group-item list-group-item-action">Telugu</a>  
+                    <a href="#" class="list-group-item list-group-item-action">Bengali</a>  
+                    <a href="#" class="list-group-item list-group-item-action">Marathi</a>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+</div>  
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>  
+<script>  
+    // Quiz functionality  
+    let currentQuestion = 1;  
+    const totalQuestions = 3;  
+    let correctAnswers = 0;  
+      
+    function nextQuestion(qNumber) {  
+        // Hide current question  
+        document.getElementById(question${qNumber}).style.display = 'none';  
+          
+        // Check if answer is correct (simplified for demo)  
+        if (qNumber <= totalQuestions) {  
+            correctAnswers++;  
+        }  
+          
+        // Update progress bar  
+        const progress = (qNumber / totalQuestions) * 100;  
+        document.getElementById('quizProgress').style.width = ${progress}%;  
+        document.getElementById('quizProgress').textContent = ${Math.round(progress)}%;  
+          
+        // Show next question or results  
+        if (qNumber < totalQuestions) {  
+            currentQuestion = qNumber + 1;  
+            document.getElementById(question${currentQuestion}).style.display = 'block';  
+        } else {  
+            // Show results  
+            if (correctAnswers === totalQuestions) {  
+                document.getElementById('rewardContainer').style.display = 'block';  
+            } else {  
+                document.getElementById('encouragementMessage').style.display = 'block';  
+            }  
+        }  
+    }  
+      
+    function resetQuiz() {  
+        currentQuestion = 1;  
+        correctAnswers = 0;  
+        document.getElementById('quizProgress').style.width = '0%';  
+        document.getElementById('quizProgress').textContent = '0%';  
+        document.getElementById('question1').style.display = 'block';  
+        document.getElementById('question2').style.display = 'none';  
+        document.getElementById('question3').style.display = 'none';  
+        document.getElementById('rewardContainer').style.display = 'none';  
+        document.getElementById('encouragementMessage').style.display = 'none';  
+          
+          // Reset radio buttons  
+        const radioButtons = document.querySelectorAll('input[type="radio"]');  
+        radioButtons.forEach(radio => {  
+            radio.checked = false;  
+        });  
+          
+        // Reset speech bubbles  
+        const speechBubbles = document.querySelectorAll('.speech-bubble p');  
+        speechBubbles.forEach(bubble => {  
+            bubble.textContent = 'Your answer will appear here';  
+        });  
+    }  
+      
+    // Voice recognition functionality  
+    function setupVoiceRecognition() {  
+        const voiceButtons = document.querySelectorAll('.voice-btn');  
+          
+        voiceButtons.forEach((button, index) => {  
+            button.addEventListener('click', function() {  
+                const questionNum = index + 1;  
+                const speechResult = document.getElementById(speechResultQ${questionNum}).querySelector('p');  
+                  
+                // Simulate speech recognition for demo  
+                this.classList.add('listening');  
+                speechResult.textContent = "Listening...";  
+                  
+                setTimeout(() => {  
+                    this.classList.remove('listening');  
+                    // Simulated responses for each question  
+                    const responses = [  
+                        "The answer is 3",  
+                        "x plus 6",  
+                        "The value is 9"  
+                    ];  
+                    speechResult.textContent = responses[index];  
+                }, 2000);  
+            });  
+        });  
+    }  
+      
+    // Initialize when page loads  
+    document.addEventListener('DOMContentLoaded', function() {  
+        �setupVoiceRecognition();  
+    });  
+</script>
+
+</body>  
+</html>
